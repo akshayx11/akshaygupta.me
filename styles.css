@@ -125,6 +125,34 @@ li + li {
   color: var(--accent-strong);
 }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.intro-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.65rem;
+  padding: 0.7rem 0.95rem;
+  border: 1px solid rgba(2, 132, 199, 0.35);
+  border-radius: var(--radius);
+  background: rgba(2, 132, 199, 0.08);
+  color: #0284c7;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.06);
+  transition: all 0.2s ease;
+}
+
+.intro-link:hover {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #0284c7;
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.22);
+}
+
 .resume-link,
 .button {
   display: inline-flex;
@@ -614,6 +642,7 @@ h1 {
 
 @media (max-width: 900px) {
   .desktop-nav,
+  .topbar-actions,
   .resume-link {
     display: none;
   }

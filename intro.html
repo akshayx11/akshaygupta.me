@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Akshay Kumar Gupta | Senior Software Engineer</title>
-<meta name="description" content="Software Engineer III with 8+ years building Java, Spring Boot, Open Banking (FDX), Kafka, AWS and AI engineering platforms.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔶</text></svg>">
+<title>Akshay Kumar Gupta | Senior Software Engineer - 3D Intro</title>
+<meta name="description" content="Senior Software Engineer specializing in Open Banking, Distributed Systems, and AI Engineering. Interactive 3D showcase.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
@@ -28,7 +30,7 @@
 }
 *, *:before, *:after { box-sizing: inherit; }
 html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
-body { margin: 0; background: var(--ink); color: var(--text); font: 400 18px/1.65 var(--sans); overflow-x: hidden; transition: background 0.4s ease; }
+body { margin: 0; background: var(--ink); color: var(--text); font: 400 18px/1.65 var(--sans); overflow-x: hidden; }
 body.nogl { background: radial-gradient(ellipse at 70% 10%, #3a2710, var(--ink) 60%); }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
@@ -43,9 +45,9 @@ main, footer { position: relative; z-index: 2; }
 header {
   position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
   width: min(1120px, calc(100% - 24px)); z-index: 40; display: flex; align-items: center; gap: 10px;
-  padding: 7px 10px; border-radius: 999px; background: rgba(16,12,9,.75);
+  padding: 7px 10px; border-radius: 999px; background: rgba(16,12,9,.78);
   backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  border: 1px solid rgba(255,176,74,.3); box-shadow: 0 12px 40px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.1);
+  border: 1px solid rgba(255,176,74,.32); box-shadow: 0 12px 40px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.1);
 }
 .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font: 600 18px var(--serif); text-decoration: none; }
 .mk { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffd9a0, #ffb04a 55%, #b86b10); color: #1a1006; font: italic 600 21px var(--serif); box-shadow: 0 0 18px rgba(255,176,74,.45); }
@@ -53,21 +55,40 @@ nav { display: flex; gap: 4px; }
 nav a { padding: 8px 14px; border-radius: 999px; text-decoration: none; color: #e9dcc6; font-size: 15px; font-weight: 500; transition: all .2s; }
 nav a:hover { color: #fff; background: rgba(255,176,74,.15); }
 
-/* Mode Switcher Button */
+/* Back to Original / Lite Version Link */
 .mode-toggle {
-  display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px;
   border: 1px solid rgba(255,176,74,.45); background: rgba(255,176,74,.12); color: var(--amber);
-  font: 600 13.5px var(--sans); cursor: pointer; transition: all .25s ease; white-space: nowrap;
+  font: 600 14px var(--sans); cursor: pointer; transition: all .25s ease; white-space: nowrap; text-decoration: none;
 }
 .mode-toggle:hover { background: var(--amber); color: #1a1006; border-color: var(--amber); box-shadow: 0 0 16px rgba(255,176,74,.4); }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border: 1.5px solid var(--amber); border-radius: 999px; text-decoration: none; font: 600 16px var(--sans); color: var(--amber); background: rgba(12,10,8,.4); cursor: pointer; transition: .2s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border: 1.5px solid var(--amber); border-radius: 999px; text-decoration: none; font: 600 16px var(--sans); color: var(--amber); background: rgba(12,10,8,.4); cursor: pointer; transition: all .2s ease; }
 .btn.fill { background: linear-gradient(180deg,#ffc56f,#ffa028); color: #1a1006; box-shadow: 0 6px 0 #a8620d, 0 14px 30px rgba(255,160,40,.35); }
 .btn.fill:hover { transform: translateY(2px); box-shadow: 0 4px 0 #a8620d, 0 10px 24px rgba(255,160,40,.35); }
 .btn:hover { background: var(--glow); color: #1a1006; border-color: var(--glow); }
 header .btn.nav-btn { min-height: 38px; padding: 7px 18px; font-size: 14.5px; background: var(--amber); color: #1a1006; }
 
-/* Main Typography & Layout */
+/* Social action buttons in hero */
+.social-btn {
+  gap: 8px;
+  padding: 10px 18px;
+  font-size: 15px;
+  color: #f4e9d6;
+  border-color: rgba(255, 176, 74, 0.35);
+  background: rgba(16, 12, 9, 0.65);
+}
+.social-btn:hover {
+  background: rgba(255, 176, 74, 0.18);
+  border-color: var(--amber);
+  color: #fff;
+  transform: translateY(-1px);
+}
+.social-btn svg {
+  flex-shrink: 0;
+}
+
+/* Typography & Layout */
 h1, h2, h3 { font-family: var(--serif); margin: 0; line-height: 1.08; }
 .wrap { padding: 0 clamp(20px, 6vw, 90px); max-width: 1280px; margin: 0 auto; }
 .hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: 90px; }
@@ -75,13 +96,13 @@ h1, h2, h3 { font-family: var(--serif); margin: 0; line-height: 1.08; }
 .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 10px #34d399; }
 h1 { font-size: clamp(38px, 7.2vw, 94px); font-weight: 600; letter-spacing: -.025em; max-width: 880px; background: linear-gradient(180deg,#fff9ee 25%,#ffd9a0); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 30px rgba(0,0,0,.7)); }
 .lead { max-width: 620px; font-size: clamp(17px, 2vw, 20px); color: #f4e9d6; margin: 24px 0 30px; text-shadow: 0 2px 16px #000; }
-.row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 .stats { display: flex; gap: clamp(20px, 5vw, 60px); margin-top: 44px; padding-top: 24px; border-top: 1px solid rgba(255,176,74,.35); flex-wrap: wrap; max-width: 720px; }
 .stats b { display: block; font: 600 clamp(36px, 5vw, 60px)/1 var(--serif); color: var(--amber); text-shadow: 0 0 30px rgba(255,176,74,.45); }
 .stats span { font-size: 14.5px; display: block; max-width: 150px; line-height: 1.35; color: #f4e9d6; margin-top: 6px; }
 .cue { margin-top: 40px; font: 500 12px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); transition: opacity .3s; }
 
-/* Extruded Glass Slab Cards */
+/* 3D Glass Project Cards */
 .rv { opacity: 0; transform: translateY(60px) rotateX(12deg); transition: opacity 1s, transform 1s cubic-bezier(.2,.7,.2,1); perspective: 1000px; }
 .rv.in { opacity: 1; transform: none; }
 .glass {
@@ -93,7 +114,8 @@ h1 { font-size: clamp(38px, 7.2vw, 94px); font-weight: 600; letter-spacing: -.02
 .proj { min-height: 115vh; display: flex; align-items: center; }
 .proj .wrap { width: 100%; display: flex; }
 .proj.r .wrap { justify-content: flex-end; }
-.proj .glass { width: min(580px, 100%); }
+.proj .glass { width: min(580px, 100%); background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0; border-radius: 0; }
+.proj .glass:before { display: none; }
 .num { font: italic 300 clamp(70px, 10vw, 130px)/.8 var(--serif); color: transparent; -webkit-text-stroke: 1.5px var(--amber); margin-bottom: 10px; }
 .cat { font: 500 12.5px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--amber); }
 .proj h2 { font-size: clamp(30px, 4vw, 48px); font-weight: 600; margin: 8px 0 14px; }
@@ -101,6 +123,9 @@ h1 { font-size: clamp(38px, 7.2vw, 94px); font-weight: 600; letter-spacing: -.02
 .res { padding: 12px 16px; border-left: 3px solid var(--amber); background: rgba(255,176,74,.09); border-radius: 0 10px 10px 0; color: #fff; font-weight: 500; }
 .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
 .tags span { font: 500 12.5px var(--mono); padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,176,74,.45); color: var(--glow); background: rgba(0,0,0,.25); }
+
+.pc { width: min(600px, 100%); padding: 34px 44px 34px 0; background: linear-gradient(90deg, rgba(10,8,6,.82) 0%, rgba(10,8,6,.6) 72%, rgba(10,8,6,0)); opacity: 0; }
+.proj.r .pc { padding: 34px 0 34px 44px; background: linear-gradient(270deg, rgba(10,8,6,.82) 0%, rgba(10,8,6,.6) 72%, rgba(10,8,6,0)); }
 
 section.s { padding: clamp(70px, 10vw, 130px) 0; }
 h2.t { font-size: clamp(32px, 5vw, 60px); font-weight: 600; max-width: 800px; margin-bottom: 46px; text-wrap: balance; }
@@ -130,59 +155,14 @@ footer { padding: 30px; text-align: center; color: var(--mute); font-size: 15px;
   nav a:not(.keep) { display: none; }
   .brand span:last-child { display: none; }
   .proj { min-height: 100vh; }
-  .proj .glass { background: linear-gradient(145deg, rgba(46,34,22,.9), rgba(14,11,8,.93)); }
-  .proj.r .wrap { justify-content: flex-start; }
+  .pc, .proj.r .pc { padding: 24px 18px; border-radius: 16px; background: rgba(10,8,6,.84); }
   .hero { padding-top: 120px; justify-content: flex-end; padding-bottom: 50px; }
   h1 { font-size: clamp(36px, 10.5vw, 52px); }
 }
 @media(prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rv { opacity: 1; transform: none; transition: none; }
-}
-
-.proj .glass { background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0; border-radius: 0; }
-.proj .glass:before { display: none; }
-.pc { width: min(600px, 100%); padding: 34px 44px 34px 0; background: linear-gradient(90deg, rgba(10,8,6,.82) 0%, rgba(10,8,6,.6) 72%, rgba(10,8,6,0)); opacity: 0; }
-.proj.r .pc { padding: 34px 0 34px 44px; background: linear-gradient(270deg, rgba(10,8,6,.82) 0%, rgba(10,8,6,.6) 72%, rgba(10,8,6,0)); }
-@media(max-width: 760px) { .pc, .proj.r .pc { padding: 24px 18px; border-radius: 16px; background: rgba(10,8,6,.84); } }
-@media(prefers-reduced-motion: reduce) { .pc { opacity: 1 !important; } }
-
-/* =========================================================
-   LITE VERSION / FAST MODE OVERRIDES
-   ========================================================= */
-body.lite-mode {
-  background: radial-gradient(ellipse at 50% 15%, #24180c 0%, #0c0a08 75%) !important;
-}
-body.lite-mode #gl,
-body.lite-mode .grain {
-  display: none !important;
-}
-body.lite-mode .cue {
-  display: none !important;
-}
-body.lite-mode .rv {
-  opacity: 1 !important;
-  transform: none !important;
-}
-body.lite-mode .proj {
-  min-height: auto !important;
-  padding: clamp(36px, 6vw, 70px) 0 !important;
-}
-body.lite-mode .proj .wrap {
-  justify-content: center !important;
-}
-body.lite-mode .pc {
-  opacity: 1 !important;
-  width: min(720px, 100%) !important;
-  padding: 32px 36px !important;
-  border-radius: 20px !important;
-  background: linear-gradient(145deg, rgba(38, 27, 16, 0.88), rgba(16, 12, 9, 0.95)) !important;
-  border: 1px solid rgba(255, 176, 74, 0.35) !important;
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65) !important;
-}
-body.lite-mode .num {
-  font-size: clamp(42px, 6vw, 68px) !important;
-  margin-bottom: 4px !important;
+  .pc { opacity: 1 !important; }
 }
 </style>
 </head>
@@ -201,11 +181,11 @@ body.lite-mode .num {
     <a href="#skills">Toolkit</a>
     <a class="keep" href="#contact">Contact</a>
   </nav>
-  <button id="modeToggle" class="mode-toggle" aria-label="Toggle Lite / 3D Mode">
+  <a class="mode-toggle" href="index.html" aria-label="Go to original website">
     <span class="mode-icon">⚡</span>
     <span class="mode-txt">Lite Version</span>
-  </button>
-  <a class="btn nav-btn" href="https://akshaygupta.me/assets/Akshay-Kumar-Gupta-Resume.pdf" download>Resume</a>
+  </a>
+  <a class="btn nav-btn" href="assets/Akshay-Kumar-Gupta-Resume.pdf" download>Resume</a>
 </header>
 
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -217,8 +197,20 @@ body.lite-mode .num {
     <h1>Senior Software Engineer building Open Banking and AI engineering platforms.</h1>
     <p class="lead">I design scalable full-stack applications and enterprise backends in Java, Spring Boot, PostgreSQL, Kafka and AWS. Scroll to explore the interactive showcase.</p>
     <div class="row">
-      <a class="btn fill" href="#contact">Start a conversation</a>
-      <a class="btn" href="#work">See the projects</a>
+      <a class="btn fill" href="mailto:hello@akshaygupta.me">Email me</a>
+      <a class="btn" href="#work">See projects</a>
+      <a class="btn social-btn" href="https://www.linkedin.com/in/akshayx11/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+        <span>LinkedIn</span>
+      </a>
+      <a class="btn social-btn" href="https://github.com/akshayx11" target="_blank" rel="noopener" aria-label="GitHub profile">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="btn social-btn" href="https://goodsenpai.com/akshayguptame" target="_blank" rel="noopener" aria-label="GoodSenpai profile">
+        <img src="assets/goodsenpai.png" width="18" height="18" alt="" aria-hidden="true" style="width:18px;height:18px;border-radius:4px;display:block;">
+        <span>GoodSenpai</span>
+      </a>
     </div>
     <div class="stats">
       <div><b>8+</b><span>years building enterprise software</span></div>
@@ -269,7 +261,7 @@ body.lite-mode .num {
       <p class="lead" style="margin:0 auto">The door is open. Tell me what you're working on, or take the resume first.</p>
       <div class="links">
         <a class="btn fill" href="mailto:hello@akshaygupta.me">hello@akshaygupta.me</a>
-        <a class="btn" href="https://akshaygupta.me/assets/Akshay-Kumar-Gupta-Resume.pdf" download>Download resume</a>
+        <a class="btn" href="assets/Akshay-Kumar-Gupta-Resume.pdf" download>Download resume</a>
         <a class="btn" href="https://www.linkedin.com/in/akshayx11/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="https://github.com/akshayx11" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="https://goodsenpai.com/akshayguptame" target="_blank" rel="noopener">GoodSenpai</a>
@@ -293,29 +285,6 @@ body.lite-mode .num {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), reduce=matchMedia('(prefers-reduced-motion:reduce)').matches, mob=()=>innerWidth<760;
-
-// Mode Toggle Handler (Lite / 3D)
-const modeToggleBtn = document.getElementById('modeToggle');
-function setLiteMode(isLite) {
-  if (isLite) {
-    document.body.classList.add('lite-mode');
-    if (modeToggleBtn) modeToggleBtn.innerHTML = '<span class="mode-icon">✨</span> <span class="mode-txt">3D Mode</span>';
-    localStorage.setItem('pref-mode', 'lite');
-  } else {
-    document.body.classList.remove('lite-mode');
-    if (modeToggleBtn) modeToggleBtn.innerHTML = '<span class="mode-icon">⚡</span> <span class="mode-txt">Lite Version</span>';
-    localStorage.setItem('pref-mode', '3d');
-  }
-}
-if (modeToggleBtn) {
-  modeToggleBtn.addEventListener('click', () => {
-    const isLite = !document.body.classList.contains('lite-mode');
-    setLiteMode(isLite);
-  });
-}
-if (localStorage.getItem('pref-mode') === 'lite') {
-  setLiteMode(true);
-}
 
 // Reveal + Tilt
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
@@ -364,10 +333,6 @@ const pcs=[...document.querySelectorAll('.pc')];
   
   let tcx=0,tcy=0;const bar=document.getElementById('bar');
   function loop(ts){
-    if (document.body.classList.contains('lite-mode')) {
-      requestAnimationFrame(loop);
-      return;
-    }
     const t=reduce?0:ts/1000;y+=(scrollY-y)*(reduce?1:.1);const z=camZ(y),sw=reduce?0:1;
     tcx+=((mx*1.4+Math.sin(z*.09)*1.1*sw)-tcx)*.05;tcy+=((-my*.8)-tcy)*.05;cm.position.set(tcx,tcy,z);cm.lookAt(tcx*.4,tcy*.3,z-10);
     if (bar) bar.style.transform='scaleX('+cl(y/(ys[ys.length-1]||1))+')';
