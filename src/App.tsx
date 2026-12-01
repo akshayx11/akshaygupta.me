@@ -3,6 +3,7 @@ import {
   ModalsView,
   ProzillaOS,
   Taskbar,
+  Vector2,
   WindowsView,
   type InferSlots,
   type TaskbarIndicatorsProps,
@@ -49,6 +50,9 @@ export function App() {
         virtualDrive: virtualDriveConfig,
         misc: {
           doubleClickDelay: 500,
+        },
+        windows: {
+          minScreenSize: new Vector2(768, 640),
         },
       }}
     >

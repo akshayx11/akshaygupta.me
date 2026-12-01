@@ -11,6 +11,7 @@
   "dependencies": {
     "@prozilla-os/skins": "^1.2.0",
     "lucide-react": "^0.469.0",
+    "pdfjs-dist": "^6.5.438",
     "prozilla-os": "^3.0.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"

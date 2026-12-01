@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import {
   AppsConfig,
   FILE_SCHEMES,
@@ -13,6 +13,8 @@ import {
 } from "prozilla-os";
 import { FOLDER_ICONS } from "../utils/icons";
 
+const DOUBLE_CLICK_MS = 500;
+
 export function PortfolioDesktop() {
   const virtualRoot = useVirtualRoot();
   const windowsManager = useWindowsManager();
@@ -21,6 +23,8 @@ export function PortfolioDesktop() {
 
   const [wallpaper, setWallpaper] = useState<string>(skin.defaultWallpaper);
   const [wallpaperFailed, setWallpaperFailed] = useState<boolean>(false);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const lastTapRef = useRef<{ id: string; time: number } | null>(null);
 
   useEffect(() => {
     const desktopSettings = settingsManager?.getSettings(Settings.DESKTOP);
@@ -50,7 +54,7 @@ export function PortfolioDesktop() {
   const folders = desktopDir?.getSubFolders() ?? [];
   const files = desktopDir?.getFiles() ?? [];
 
-  const handleOpenFolder = (folder: VirtualFolder) => {
+  const openFolder = (folder: VirtualFolder) => {
     if (!fileExplorerApp || !windowsManager) return;
     const targetPath = folder.isLink()
       ? (folder.linkedPath ?? folder.path)
@@ -58,7 +62,7 @@ export function PortfolioDesktop() {
     windowsManager.open(fileExplorerApp.id, { path: targetPath });
   };
 
-  const handleOpenFile = (file: VirtualFile) => {
+  const openFile = (file: VirtualFile) => {
     if (!windowsManager) return;
     if (file.source?.startsWith(FILE_SCHEMES.external)) {
       const targetUrl = file.source.slice(FILE_SCHEMES.external.length);
@@ -69,8 +73,37 @@ export function PortfolioDesktop() {
     windowsManager.openFile(file, extraOptions);
   };
 
+  const handleItemClick = (
+    event: MouseEvent<HTMLButtonElement>,
+    itemId: string,
+    onOpen: () => void
+  ) => {
+    event.stopPropagation();
+    setSelectedId(itemId);
+
+    const now = Date.now();
+    const prev = lastTapRef.current;
+    const isFastSecondClick =
+      prev !== null && prev.id === itemId && now - prev.time <= DOUBLE_CLICK_MS;
+
+    if (event.detail >= 2 || isFastSecondClick) {
+      lastTapRef.current = null;
+      onOpen();
+      return;
+    }
+
+    lastTapRef.current = { id: itemId, time: now };
+  };
+
   return (
-    <div className="os-desktop" aria-label="Desktop">
+    <div
+      className="os-desktop"
+      aria-label="Desktop"
+      onClick={() => {
+        setSelectedId(null);
+        lastTapRef.current = null;
+      }}
+    >
       {wallpaper && !wallpaperFailed && (
         <img
           src={wallpaper}
@@ -86,14 +119,15 @@ export function PortfolioDesktop() {
           const iconUrl =
             folder.iconUrl ??
             (folder.name === "Images" ? FOLDER_ICONS.images : FOLDER_ICONS.text);
+          const itemId = `folder:${folder.id}`;
 
           return (
             <button
-              key={folder.id}
+              key={itemId}
               type="button"
-              className="os-desktop-item"
-              onClick={() => handleOpenFolder(folder)}
-              title={`Open ${folder.name}`}
+              className={`os-desktop-item ${selectedId === itemId ? "selected" : ""}`}
+              onClick={(e) => handleItemClick(e, itemId, () => openFolder(folder))}
+              title={`Double-click to open ${folder.name}`}
             >
               <img src={iconUrl} alt="" className="os-desktop-icon" draggable={false} />
               <span className="os-desktop-label">{folder.name}</span>
@@ -103,39 +137,19 @@ export function PortfolioDesktop() {
 
         {files.map((file) => {
           const isExternal = file.source?.startsWith(FILE_SCHEMES.external) ?? false;
-          const externalUrl =
-            isExternal && file.source
-              ? file.source.slice(FILE_SCHEMES.external.length)
-              : "";
-
-          if (isExternal) {
-            return (
-              <a
-                key={file.id}
-                href={externalUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="os-desktop-item"
-                title={`Open ${file.id} in new tab`}
-              >
-                <img
-                  src={file.getIconUrl()}
-                  alt=""
-                  className="os-desktop-icon"
-                  draggable={false}
-                />
-                <span className="os-desktop-label">{file.id}</span>
-              </a>
-            );
-          }
+          const itemId = `file:${file.id}`;
 
           return (
             <button
-              key={file.id}
+              key={itemId}
               type="button"
-              className="os-desktop-item"
-              onClick={() => handleOpenFile(file)}
-              title={`Open ${file.id}`}
+              className={`os-desktop-item ${selectedId === itemId ? "selected" : ""}`}
+              onClick={(e) => handleItemClick(e, itemId, () => openFile(file))}
+              title={
+                isExternal
+                  ? `Double-click to open ${file.id} in new tab`
+                  : `Double-click to open ${file.id}`
+              }
             >
               <img
                 src={file.getIconUrl()}
