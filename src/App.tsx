@@ -1,6 +1,5 @@
 import { useMemo, type FC } from "react";
 import {
-  Desktop,
   ModalsView,
   ProzillaOS,
   Taskbar,
@@ -10,6 +9,7 @@ import {
 } from "prozilla-os";
 import { Skin } from "@prozilla-os/skins";
 import { appsConfig } from "./apps/appRegistry";
+import { PortfolioDesktop } from "./components/PortfolioDesktop";
 import {
   ModeLinksIndicator,
   ThemeToggleIndicator,
@@ -19,6 +19,7 @@ import {
 } from "./components/TaskbarControls";
 import { PROFILE } from "./data/profile";
 import { virtualDriveConfig } from "./data/virtualDrive";
+import { FILE_ICONS, FOLDER_ICONS } from "./utils/icons";
 
 const TaskbarIndicators = Taskbar.Indicators as FC<TaskbarIndicatorsProps> &
   InferSlots<TaskbarIndicatorsProps>;
@@ -33,6 +34,10 @@ export function App() {
     return new Skin({
       systemIcon: PROFILE.avatarUrl,
       defaultTheme: initialTheme,
+      wallpapers: [],
+      defaultWallpaper: "",
+      fileIcons: FILE_ICONS,
+      folderIcons: FOLDER_ICONS,
     });
   }, []);
 
@@ -44,6 +49,9 @@ export function App() {
       config={{
         apps: appsConfig,
         virtualDrive: virtualDriveConfig,
+        misc: {
+          doubleClickDelay: 500,
+        },
       }}
     >
       <Taskbar
@@ -60,7 +68,7 @@ export function App() {
       />
       <WindowsView />
       <ModalsView />
-      <Desktop />
+      <PortfolioDesktop />
     </ProzillaOS>
   );
 }

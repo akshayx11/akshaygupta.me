@@ -28,7 +28,37 @@ export const APP_ICONS = {
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#181717"/><path fill="#fff" d="M32 13c-10.5 0-19 8.5-19 19 0 8.4 5.4 15.5 13 18 .9.2 1.3-.4 1.3-.9v-3.2c-5.3 1.1-6.4-2.5-6.4-2.5-.9-2.2-2.1-2.8-2.1-2.8-1.7-1.2.1-1.2.1-1.2 1.9.1 2.9 2 2.9 2 1.7 2.9 4.5 2.1 5.6 1.6.2-1.2.7-2.1 1.2-2.6-4.2-.5-8.7-2.1-8.7-9.4 0-2.1.7-3.8 2-5.1-.2-.5-.9-2.4.2-5 0 0 1.6-.5 5.2 2a18 18 0 0 1 9.5 0c3.6-2.5 5.2-2 5.2-2 1.1 2.6.4 4.5.2 5 1.2 1.3 2 3 2 5.1 0 7.3-4.5 8.9-8.7 9.4.7.6 1.3 1.7 1.3 3.5v5.2c0 .5.4 1.1 1.3.9 7.6-2.5 13-9.6 13-18 0-10.5-8.5-19-19-19z"/></svg>`
   ),
   goodsenpai: "/assets/goodsenpai.png",
-  browser: svgToDataUrl(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g4)"/><circle cx="32" cy="32" r="18" fill="none" stroke="#fff" stroke-width="3.5"/><ellipse cx="32" cy="32" rx="8.5" ry="18" fill="none" stroke="#fff" stroke-width="3"/><line x1="14" y1="32" x2="50" y2="32" stroke="#fff" stroke-width="3"/><line x1="17" y1="22" x2="47" y2="22" stroke="#fff" stroke-width="2.5"/><line x1="17" y1="42" x2="47" y2="42" stroke="#fff" stroke-width="2.5"/></svg>`
+};
+
+export const FOLDER_ICONS = {
+  generic: svgToDataUrl(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M6 16c0-3.3 2.7-6 6-6h15l5 5h20c3.3 0 6 2.7 6 6v27c0 3.3-2.7 6-6 6H12c-3.3 0-6-2.7-6-6V16z" fill="#38bdf8"/><path d="M6 22h52v26c0 3.3-2.7 6-6 6H12c-3.3 0-6-2.7-6-6V22z" fill="#0284c7"/></svg>`
+  ),
+  images: svgToDataUrl(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M6 16c0-3.3 2.7-6 6-6h15l5 5h20c3.3 0 6 2.7 6 6v27c0 3.3-2.7 6-6 6H12c-3.3 0-6-2.7-6-6V16z" fill="#a78bfa"/><path d="M6 22h52v26c0 3.3-2.7 6-6 6H12c-3.3 0-6-2.7-6-6V22z" fill="#7c3aed"/><circle cx="24" cy="33" r="4" fill="#fff"/><path d="M16 46l10-10 8 8 6-5 8 7H16z" fill="#fff" fill-opacity="0.9"/></svg>`
+  ),
+  text: svgToDataUrl(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M6 16c0-3.3 2.7-6 6-6h15l5 5h20c3.3 0 6 2.7 6 6v27c0 3.3-2.7 6-6 6H12c-3.3 0-6-2.7-6-6V16z" fill="#fbbf24"/><path d="M6 22h52v26c0 3.3-2.7 6-6 6H12c-3.3 0-6-2.7-6-6V22z" fill="#d97706"/><path d="M20 33h24M20 41h16" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>`
+  ),
+  link: svgToDataUrl(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M6 16c0-3.3 2.7-6 6-6h15l5 5h20c3.3 0 6 2.7 6 6v27c0 3.3-2.7 6-6 6H12c-3.3 0-6-2.7-6-6V16z" fill="#34d399"/><path d="M6 22h52v26c0 3.3-2.7 6-6 6H12c-3.3 0-6-2.7-6-6V22z" fill="#059669"/></svg>`
+  ),
+};
+
+export const FILE_ICONS = {
+  generic: svgToDataUrl(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M14 6h24l14 14v38a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="#cbd5e1"/><path d="M38 6v14h14z" fill="#94a3b8"/></svg>`
+  ),
+  text: svgToDataUrl(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M14 6h24l14 14v38a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><path d="M38 6v14h14z" fill="#cbd5e1"/><path d="M20 30h24M20 38h24M20 46h16" stroke="#475569" stroke-width="3" stroke-linecap="round"/></svg>`
+  ),
+  info: svgToDataUrl(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M14 6h24l14 14v38a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/><circle cx="32" cy="28" r="3" fill="#0284c7"/><path d="M32 35v13" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/></svg>`
+  ),
+  code: svgToDataUrl(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M14 6h24l14 14v38a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="#1e293b"/><path d="M25 32l-6 6 6 6M39 32l6 6-6 6M34 30l-4 16" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  ),
+  external: svgToDataUrl(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0284c7"/><path d="M26 20h18v18M44 20L24 40" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`
   ),
 };

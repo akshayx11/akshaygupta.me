@@ -12,7 +12,7 @@ import {
   PROJECTS,
   SKILLS_MARKDOWN,
 } from "./profile";
-import { APP_ICONS } from "../utils/icons";
+import { APP_ICONS, FOLDER_ICONS } from "../utils/icons";
 
 export const virtualDriveConfig = new VirtualDriveConfig({
   // Keep portfolio content deterministic so updates to resume/docs reflect immediately on deploy
@@ -30,8 +30,6 @@ export const virtualDriveConfig = new VirtualDriveConfig({
       const home = virtualRoot.navigateToFolder("~");
       if (!home) return;
 
-      const { skin } = virtualRoot.systemManager;
-
       let projectsFolderPath = "~/Projects";
       let picturesFolderPath = "~/Pictures";
       let experienceFolderPath = "~/Experience";
@@ -39,7 +37,7 @@ export const virtualDriveConfig = new VirtualDriveConfig({
 
       // 1. Projects folder with markdown documentation for each project
       home.createFolder("Projects", (folder) => {
-        folder.setIconUrl(skin.folderIcons.text ?? skin.folderIcons.generic);
+        folder.setIconUrl(FOLDER_ICONS.text);
         PROJECTS.forEach((project) => {
           folder.createFile(project.fileName, "md", (file) => {
             file.setContent(project.markdown);
@@ -51,13 +49,13 @@ export const virtualDriveConfig = new VirtualDriveConfig({
       // 2. Images folder (mapped to ~/Pictures so File Explorer's sidebar "Pictures" link works seamlessly)
       home.createFolder("Pictures", (folder) => {
         folder.type = VirtualFolder.TYPE.media;
-        folder.setIconUrl(skin.folderIcons.images ?? skin.folderIcons.generic);
+        folder.setIconUrl(FOLDER_ICONS.images);
         picturesFolderPath = folder.path;
       });
 
       // 3. Experience folder with markdown role summaries
       home.createFolder("Experience", (folder) => {
-        folder.setIconUrl(skin.folderIcons.text ?? skin.folderIcons.generic);
+        folder.setIconUrl(FOLDER_ICONS.text);
         EXPERIENCE.forEach((item) => {
           folder.createFile(item.fileName, "md", (file) => {
             file.setContent(item.markdown);
@@ -68,7 +66,7 @@ export const virtualDriveConfig = new VirtualDriveConfig({
 
       // 4. Documents folder with profile, skills, education & resume PDF
       home.createFolder("Documents", (folder) => {
-        folder.setIconUrl(skin.folderIcons.text ?? skin.folderIcons.generic);
+        folder.setIconUrl(FOLDER_ICONS.text);
         folder.createFile("About-Me", "md", (file) => {
           file.setContent(ABOUT_MARKDOWN);
           aboutDocPath = file.path;
@@ -96,23 +94,19 @@ export const virtualDriveConfig = new VirtualDriveConfig({
 
         desktop.createFolderLink("Projects", (link) => {
           if (link.isLink()) {
-            link
-              .setLinkedPath(projectsFolderPath)
-              .setIconUrl(skin.folderIcons.text ?? skin.folderIcons.generic);
+            link.setLinkedPath(projectsFolderPath).setIconUrl(FOLDER_ICONS.text);
           }
         });
 
         desktop.createFolderLink("Images", (link) => {
           if (link.isLink()) {
-            link
-              .setLinkedPath(picturesFolderPath)
-              .setIconUrl(skin.folderIcons.images ?? skin.folderIcons.generic);
+            link.setLinkedPath(picturesFolderPath).setIconUrl(FOLDER_ICONS.images);
           }
         });
 
         desktop.createFolderLink("Experience", (link) => {
           if (link.isLink()) {
-            link.setLinkedPath(experienceFolderPath);
+            link.setLinkedPath(experienceFolderPath).setIconUrl(FOLDER_ICONS.generic);
           }
         });
 
@@ -127,23 +121,33 @@ export const virtualDriveConfig = new VirtualDriveConfig({
         });
 
         desktop.createFile("LinkedIn", undefined, (file) => {
-          file.setSource(`${FILE_SCHEMES.app}linkedin`).setIconUrl(APP_ICONS.linkedin);
+          file
+            .setSource(`${FILE_SCHEMES.external}${PROFILE.links.linkedin}`)
+            .setIconUrl(APP_ICONS.linkedin);
         });
 
         desktop.createFile("GitHub", undefined, (file) => {
-          file.setSource(`${FILE_SCHEMES.app}github`).setIconUrl(APP_ICONS.github);
+          file
+            .setSource(`${FILE_SCHEMES.external}${PROFILE.links.github}`)
+            .setIconUrl(APP_ICONS.github);
         });
 
         desktop.createFile("GoodSenpai", undefined, (file) => {
-          file.setSource(`${FILE_SCHEMES.app}goodsenpai`).setIconUrl(APP_ICONS.goodsenpai);
+          file
+            .setSource(`${FILE_SCHEMES.external}${PROFILE.links.goodsenpai}`)
+            .setIconUrl(APP_ICONS.goodsenpai);
         });
 
         desktop.createFile("Lite Version", undefined, (file) => {
-          file.setSource(`${FILE_SCHEMES.app}lite-browser`).setIconUrl(APP_ICONS.lite);
+          file
+            .setSource(`${FILE_SCHEMES.external}${PROFILE.links.lite}`)
+            .setIconUrl(APP_ICONS.lite);
         });
 
         desktop.createFile("3D Intro", undefined, (file) => {
-          file.setSource(`${FILE_SCHEMES.app}intro-browser`).setIconUrl(APP_ICONS.intro3d);
+          file
+            .setSource(`${FILE_SCHEMES.external}${PROFILE.links.intro}`)
+            .setIconUrl(APP_ICONS.intro3d);
         });
       });
     },

@@ -83,19 +83,19 @@ export function AboutApp(_props: WindowProps) {
             <Mail size={14} />
             <span>{PROFILE.email}</span>
           </a>
-          <button type="button" className="os-chip-link" onClick={() => openApp("linkedin")}>
+          <a className="os-chip-link" href={PROFILE.links.linkedin} target="_blank" rel="noopener noreferrer">
             <span>LinkedIn</span>
             <ExternalLink size={13} />
-          </button>
-          <button type="button" className="os-chip-link" onClick={() => openApp("github")}>
+          </a>
+          <a className="os-chip-link" href={PROFILE.links.github} target="_blank" rel="noopener noreferrer">
             <span>GitHub</span>
             <ExternalLink size={13} />
-          </button>
-          <button type="button" className="os-chip-link" onClick={() => openApp("goodsenpai")}>
+          </a>
+          <a className="os-chip-link" href={PROFILE.links.goodsenpai} target="_blank" rel="noopener noreferrer">
             <img src="/assets/goodsenpai.png" alt="" width={14} height={14} className="os-inline-icon" />
             <span>GoodSenpai</span>
             <ExternalLink size={13} />
-          </button>
+          </a>
         </div>
       </div>
 
