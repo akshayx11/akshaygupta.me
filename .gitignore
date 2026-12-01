@@ -2,4 +2,5 @@
 tmp/
 node_modules/
 dist/
+*.tsbuildinfo
 web-2026-Akshay-Kr-Gupta-Resume.pdf

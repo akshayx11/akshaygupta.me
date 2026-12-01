@@ -1,32 +1,38 @@
 # Akshay Kumar Gupta Portfolio
 
-Static portfolio site for [akshaygupta.me](https://akshaygupta.me), built for GitHub Pages.
+Interactive OS-inspired portfolio site for [akshaygupta.me](https://akshaygupta.me), built with **ProzillaOS**, React, TypeScript, and Vite for GitHub Pages.
 
-## Files
+## Modes
 
-- `index.html` - page content and structure
-- `styles.css` - responsive layout and visual system
-- `script.js` - active section navigation
-- `assets/Akshay-Kumar-Gupta-Resume.pdf` - downloadable resume
-- `CNAME` - custom domain for GitHub Pages
-- `.github/workflows/pages.yml` - GitHub Pages deployment workflow
+- **OS Desktop (`/`)**: ProzillaOS desktop environment with virtual file system, Resume PDF viewer, Projects markdown docs, Images folder, Terminal, Contact app, and system-aware Dark/Light theme toggle.
+- **Lite Version (`/lite.html`)**: Clean single-page portfolio layout.
+- **3D Intro (`/intro.html`)**: Interactive Three.js 3D showcase.
 
-## Local Preview
+## Adding Images Later
 
-Open `index.html` directly in a browser, or run:
+1. Drop image files (`.png`, `.jpg`, `.webp`, `.svg`) into `public/assets/images/`.
+2. Register them inside `home.createFolder("Pictures", ...)` in `src/data/virtualDrive.ts`, for example:
 
-```bash
-python3 -m http.server 8080
+```ts
+folder.createFile("my-photo", "png", (file) => {
+  file.setSource("/assets/images/my-photo.png");
+});
 ```
 
-Then visit `http://localhost:8080`.
+## Local Development
 
-## GitHub Pages Setup
+```bash
+npm install
+npm run dev
+```
 
-1. Create a GitHub repository, for example `akshaygupta.me`.
-2. Push this repository to GitHub.
-3. In GitHub, go to Settings -> Pages.
-4. Set Source to `GitHub Actions`.
-5. Make sure DNS for `akshaygupta.me` points to GitHub Pages.
+Build for production:
 
-The included `CNAME` file keeps the custom domain attached after deployment.
+```bash
+npm run build
+npm run preview
+```
+
+## GitHub Pages Deployment
+
+Pushing to `main` triggers `.github/workflows/pages.yml`, which builds `dist/` via Vite and deploys to GitHub Pages with `public/CNAME` keeping `akshaygupta.me` attached.
