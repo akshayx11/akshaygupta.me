@@ -391,6 +391,204 @@
   color: #ef4444;
 }
 
+/* Browser Window */
+.os-browser-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background-color: var(--background-color-2);
+  color: var(--foreground-color-0);
+  text-align: left;
+}
+
+.os-browser-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  background-color: var(--background-color-1);
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+  flex-wrap: wrap;
+}
+
+.os-browser-nav-btns {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.os-browser-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--foreground-color-0);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.os-browser-icon-btn:hover:not(:disabled) {
+  background-color: var(--background-color-2);
+  border-color: rgba(128, 128, 128, 0.24);
+}
+
+.os-browser-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.os-browser-address {
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 8px;
+  background-color: var(--background-color-2);
+  border: 1px solid rgba(128, 128, 128, 0.24);
+}
+
+.os-browser-address-icon {
+  color: var(--foreground-color-1);
+  flex-shrink: 0;
+}
+
+.os-browser-address input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--foreground-color-0);
+  font-size: 0.84rem;
+}
+
+.os-browser-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--foreground-color-1);
+  cursor: pointer;
+}
+
+.os-browser-copy-btn:hover {
+  color: var(--foreground-color-0);
+  background-color: var(--background-color-1);
+}
+
+.os-browser-external-btn {
+  padding: 0.42rem 0.78rem;
+  font-size: 0.82rem;
+}
+
+.os-browser-bookmarks {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  background-color: var(--background-color-1);
+  border-bottom: 1px solid rgba(128, 128, 128, 0.16);
+  overflow-x: auto;
+}
+
+.os-bookmark-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.26rem 0.62rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: transparent;
+  color: var(--foreground-color-1);
+  border: 1px solid rgba(128, 128, 128, 0.2);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.os-bookmark-chip:hover {
+  background-color: var(--background-color-2);
+  color: var(--foreground-color-0);
+}
+
+.os-bookmark-chip.active {
+  background-color: rgba(2, 132, 199, 0.16);
+  border-color: rgba(2, 132, 199, 0.5);
+  color: var(--foreground-color-0);
+}
+
+.os-browser-viewport {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: auto;
+}
+
+.os-browser-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+  background: #ffffff;
+}
+
+.os-browser-preview-wrap {
+  padding: 2rem 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100%;
+}
+
+.os-browser-preview-card {
+  width: min(620px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.os-browser-preview-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.os-browser-preview-head h2 {
+  margin: 0 0 0.2rem;
+  font-size: 1.25rem;
+}
+
+.os-browser-preview-logo {
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.os-browser-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  background-color: var(--background-color-2);
+  border: 1px solid rgba(128, 128, 128, 0.22);
+  font-size: 0.82rem;
+  color: var(--foreground-color-1);
+}
+
+.os-browser-notice svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
 /* Taskbar Custom Controls */
 .os-taskbar-indicator-btn,
 .os-taskbar-link {

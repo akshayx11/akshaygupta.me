@@ -1,5 +1,5 @@
 import { useWindowsManager, useVirtualRoot, useSystemManager, AppsConfig, type WindowProps } from "prozilla-os";
-import { FileText, FolderKanban, Image, Mail, Terminal as TerminalIcon, ExternalLink, Sparkles, Zap } from "lucide-react";
+import { FileText, FolderKanban, Image, Mail, ExternalLink } from "lucide-react";
 import { PROFILE, EXPERIENCE, SKILLS, EDUCATION } from "../data/profile";
 
 export function AboutApp(_props: WindowProps) {
@@ -73,18 +73,6 @@ export function AboutApp(_props: WindowProps) {
             <Mail size={16} />
             <span>Contact Me</span>
           </button>
-          <button type="button" className="os-action-btn" onClick={() => openApp("terminal")}>
-            <TerminalIcon size={16} />
-            <span>Terminal</span>
-          </button>
-          <a className="os-action-btn" href={PROFILE.links.lite}>
-            <Zap size={16} />
-            <span>Lite Version</span>
-          </a>
-          <a className="os-action-btn" href={PROFILE.links.intro}>
-            <Sparkles size={16} />
-            <span>3D Intro</span>
-          </a>
         </div>
       </div>
 
@@ -95,19 +83,19 @@ export function AboutApp(_props: WindowProps) {
             <Mail size={14} />
             <span>{PROFILE.email}</span>
           </a>
-          <a className="os-chip-link" href={PROFILE.links.linkedin} target="_blank" rel="noopener noreferrer">
+          <button type="button" className="os-chip-link" onClick={() => openApp("linkedin")}>
             <span>LinkedIn</span>
             <ExternalLink size={13} />
-          </a>
-          <a className="os-chip-link" href={PROFILE.links.github} target="_blank" rel="noopener noreferrer">
+          </button>
+          <button type="button" className="os-chip-link" onClick={() => openApp("github")}>
             <span>GitHub</span>
             <ExternalLink size={13} />
-          </a>
-          <a className="os-chip-link" href={PROFILE.links.goodsenpai} target="_blank" rel="noopener noreferrer">
+          </button>
+          <button type="button" className="os-chip-link" onClick={() => openApp("goodsenpai")}>
             <img src="/assets/goodsenpai.png" alt="" width={14} height={14} className="os-inline-icon" />
             <span>GoodSenpai</span>
             <ExternalLink size={13} />
-          </a>
+          </button>
         </div>
       </div>
 

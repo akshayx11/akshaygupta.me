@@ -126,12 +126,24 @@ export const virtualDriveConfig = new VirtualDriveConfig({
           file.setSource(`${FILE_SCHEMES.app}contact`).setIconUrl(APP_ICONS.contact);
         });
 
+        desktop.createFile("LinkedIn", undefined, (file) => {
+          file.setSource(`${FILE_SCHEMES.app}linkedin`).setIconUrl(APP_ICONS.linkedin);
+        });
+
+        desktop.createFile("GitHub", undefined, (file) => {
+          file.setSource(`${FILE_SCHEMES.app}github`).setIconUrl(APP_ICONS.github);
+        });
+
+        desktop.createFile("GoodSenpai", undefined, (file) => {
+          file.setSource(`${FILE_SCHEMES.app}goodsenpai`).setIconUrl(APP_ICONS.goodsenpai);
+        });
+
         desktop.createFile("Lite Version", undefined, (file) => {
-          file.setSource(`${FILE_SCHEMES.external}${PROFILE.links.lite}`).setIconUrl(APP_ICONS.lite);
+          file.setSource(`${FILE_SCHEMES.app}lite-browser`).setIconUrl(APP_ICONS.lite);
         });
 
         desktop.createFile("3D Intro", undefined, (file) => {
-          file.setSource(`${FILE_SCHEMES.external}${PROFILE.links.intro}`).setIconUrl(APP_ICONS.intro3d);
+          file.setSource(`${FILE_SCHEMES.app}intro-browser`).setIconUrl(APP_ICONS.intro3d);
         });
       });
     },
