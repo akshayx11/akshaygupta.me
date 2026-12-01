@@ -1,3 +1,20 @@
+/* Clean high-contrast Light-theme override for ProzillaOS surfaces */
+.Light-theme {
+  --foreground-color-0: #0f172a;
+  --foreground-color-1: #475569;
+  --foreground-color-2: #64748b;
+  --background-color-0: #ffffff;
+  --background-color-1: #f8fafc;
+  --background-color-2: #f1f5f9;
+  --background-color-3: #e2e8f0;
+  --background-color-4: #cbd5e1;
+  --taskbar-color: #f8fafc;
+  --taskbar-menu-color: #ffffff;
+  --taskbar-button-hover-color: rgba(15, 23, 42, 0.08);
+  --light-blue-0: #0284c7;
+  --light-blue-1: #0369a1;
+}
+
 .os-app-scroll {
   width: 100%;
   height: 100%;
@@ -393,34 +410,54 @@
 
 /* Custom Desktop with Instant Single-Click & Theme-Aware Wallpaper */
 .os-desktop {
-  position: absolute;
-  inset: 0 0 var(--taskbar-height, 48px) 0;
-  z-index: 0;
-  overflow: auto;
-  padding: 1.1rem;
+  position: fixed;
+  top: env(safe-area-inset-top, 0);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  overflow: hidden;
   background:
     radial-gradient(ellipse at 18% 18%, rgba(56, 189, 248, 0.24), transparent 55%),
     radial-gradient(ellipse at 82% 80%, rgba(16, 185, 129, 0.16), transparent 55%),
     linear-gradient(135deg, #0b1120 0%, #111827 55%, #0f172a 100%);
-  transition: background 0.25s ease;
 }
 
 .Light-theme .os-desktop {
   background:
     radial-gradient(ellipse at 18% 18%, rgba(56, 189, 248, 0.28), transparent 55%),
     radial-gradient(ellipse at 82% 78%, rgba(99, 102, 241, 0.16), transparent 55%),
-    linear-gradient(135deg, #eaf2fb 0%, #dde8f6 55%, #f8fafc 100%);
+    linear-gradient(135deg, #dbeafe 0%, #e0e7ff 55%, #f1f5f9 100%);
+}
+
+.os-desktop-wallpaper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 0;
+  transition: filter 0.25s ease;
+}
+
+.Light-theme .os-desktop-wallpaper {
+  filter: brightness(1.08) saturate(0.92);
 }
 
 .os-desktop-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-auto-flow: column;
   grid-template-rows: repeat(auto-fill, 102px);
   grid-auto-columns: 98px;
   gap: 0.65rem;
   height: 100%;
+  padding: 1rem 1rem calc(var(--taskbar-height, 48px) + 1rem);
   align-content: start;
   justify-content: start;
+  overflow: auto;
 }
 
 .os-desktop-item {
@@ -442,20 +479,10 @@
 
 .os-desktop-item:hover,
 .os-desktop-item:focus-visible {
-  background-color: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.26);
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.32);
   transform: translateY(-1px);
   outline: none;
-}
-
-.Light-theme .os-desktop-item {
-  color: #0f172a;
-}
-
-.Light-theme .os-desktop-item:hover,
-.Light-theme .os-desktop-item:focus-visible {
-  background-color: rgba(15, 23, 42, 0.08);
-  border-color: rgba(15, 23, 42, 0.18);
 }
 
 .os-desktop-icon {
@@ -463,7 +490,7 @@
   height: 46px;
   object-fit: contain;
   border-radius: 10px;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
   pointer-events: none;
 }
 
@@ -472,17 +499,13 @@
   font-weight: 600;
   line-height: 1.25;
   text-align: center;
-  color: inherit;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.9);
   word-break: break-word;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
-
-.Light-theme .os-desktop-label {
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
 }
 
 @media (max-width: 720px) {
@@ -491,7 +514,7 @@
     grid-template-rows: none;
     grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
     grid-auto-columns: unset;
-    height: auto;
+    align-content: start;
   }
 
   .os-desktop-item {

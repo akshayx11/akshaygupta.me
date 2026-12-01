@@ -44,6 +44,7 @@ export function ThemeToggleIndicator() {
     const resolved = resolveProzillaTheme(pref, systemDark);
     const themeSettings = settingsManager?.getSettings(Settings.THEME);
     void themeSettings?.set("theme", String(resolved));
+    document.documentElement.classList.toggle("Light-theme", resolved === Theme.Light);
   }, [pref, systemDark, settingsManager]);
 
   const cycleTheme = () => {

@@ -34,8 +34,6 @@ export function App() {
     return new Skin({
       systemIcon: PROFILE.avatarUrl,
       defaultTheme: initialTheme,
-      wallpapers: [],
-      defaultWallpaper: "",
       fileIcons: FILE_ICONS,
       folderIcons: FOLDER_ICONS,
     });

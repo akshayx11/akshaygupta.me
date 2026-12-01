@@ -1,10 +1,14 @@
+import { useEffect, useState } from "react";
 import {
   AppsConfig,
   FILE_SCHEMES,
+  Settings,
   VirtualFolder,
+  useSettingsManager,
   useSystemManager,
   useVirtualRoot,
   useWindowsManager,
+  type SettingsListener,
   type VirtualFile,
 } from "prozilla-os";
 import { FOLDER_ICONS } from "../utils/icons";
@@ -12,7 +16,33 @@ import { FOLDER_ICONS } from "../utils/icons";
 export function PortfolioDesktop() {
   const virtualRoot = useVirtualRoot();
   const windowsManager = useWindowsManager();
-  const { appsConfig } = useSystemManager();
+  const settingsManager = useSettingsManager();
+  const { appsConfig, skin } = useSystemManager();
+
+  const [wallpaper, setWallpaper] = useState<string>(skin.defaultWallpaper);
+  const [wallpaperFailed, setWallpaperFailed] = useState<boolean>(false);
+
+  useEffect(() => {
+    const desktopSettings = settingsManager?.getSettings(Settings.DESKTOP);
+    let listener: SettingsListener | undefined;
+
+    void desktopSettings
+      ?.get("wallpaper", (value) => {
+        if (value) {
+          setWallpaper(value);
+          setWallpaperFailed(false);
+        }
+      })
+      .then((res) => {
+        listener = res.listener;
+      });
+
+    return () => {
+      if (listener) {
+        desktopSettings?.removeListener(listener);
+      }
+    };
+  }, [settingsManager]);
 
   const desktopDir = virtualRoot?.navigateToFolder("~/Desktop");
   const fileExplorerApp = appsConfig.getAppByRole(AppsConfig.APP_ROLES.fileExplorer);
@@ -41,6 +71,16 @@ export function PortfolioDesktop() {
 
   return (
     <div className="os-desktop" aria-label="Desktop">
+      {wallpaper && !wallpaperFailed && (
+        <img
+          src={wallpaper}
+          alt="Desktop wallpaper"
+          className="os-desktop-wallpaper"
+          onError={() => setWallpaperFailed(true)}
+          draggable={false}
+        />
+      )}
+
       <div className="os-desktop-grid">
         {folders.map((folder) => {
           const iconUrl =
@@ -63,9 +103,10 @@ export function PortfolioDesktop() {
 
         {files.map((file) => {
           const isExternal = file.source?.startsWith(FILE_SCHEMES.external) ?? false;
-          const externalUrl = isExternal && file.source
-            ? file.source.slice(FILE_SCHEMES.external.length)
-            : "";
+          const externalUrl =
+            isExternal && file.source
+              ? file.source.slice(FILE_SCHEMES.external.length)
+              : "";
 
           if (isExternal) {
             return (
